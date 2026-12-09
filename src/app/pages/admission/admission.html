@@ -1,0 +1,81 @@
+<app-page-hero
+  [title]="'admissionPage.title' | t"
+  [backLabel]="'admissionPage.back' | t"
+  [lead]="'admissionPage.lead' | t"
+/>
+
+<section class="section" aria-labelledby="a-conditions">
+  <div class="split">
+    <h2 id="a-conditions" class="section__title split__title">{{ 'admissionPage.conditions' | t }}</h2>
+    <div class="split__body">
+      <ol class="list">
+        @for (c of admission.conditions; track c) {
+          <li>{{ c }}</li>
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white" aria-labelledby="a-docs">
+  <div class="split">
+    <h2 id="a-docs" class="section__title split__title">{{ 'admissionPage.documents' | t }}</h2>
+    <div class="split__body">
+      <p class="split__lead">{{ 'admissionPage.documentsNote' | t }}</p>
+      <ol class="list">
+        @for (d of admission.documents; track d) {
+          <li>{{ d }}</li>
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="a-study">
+  <div class="split">
+    <h2 id="a-study" class="section__title split__title">{{ 'admissionPage.study' | t }}</h2>
+    <div class="split__body">
+      <ul class="list">
+        @for (s of admission.study; track s) {
+          <li>{{ s }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white" aria-labelledby="a-transfer">
+  <div class="split">
+    <h2 id="a-transfer" class="section__title split__title">{{ 'admissionPage.transfer' | t }}</h2>
+    <div class="split__body">
+      <ul class="list">
+        @for (t of admission.transfer; track t) {
+          <li>{{ t }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="a-depts">
+  <div class="section__inner">
+    <h2 id="a-depts" class="section__title section__title--spaced">{{ 'admissionPage.departments' | t }}</h2>
+    <p class="note">{{ 'admissionPage.departmentsNote' | t }}</p>
+    <div class="grid">
+      @for (d of departments; track d.id) {
+        <app-department-card [department]="d" />
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--white" aria-labelledby="a-cta">
+  <div class="section__inner cta">
+    <div>
+      <h2 id="a-cta" class="section__title">{{ 'admissionPage.cta' | t }}</h2>
+      <p class="note">{{ 'admissionPage.ctaText' | t }}</p>
+      <p class="note note--tight">{{ 'admissionPage.address' | t }}: {{ contact.address }}</p>
+    </div>
+    <a class="btn btn--dark" [routerLink]="[]" fragment="contact">{{ 'admissionPage.ctaButton' | t }}</a>
+  </div>
+</section>

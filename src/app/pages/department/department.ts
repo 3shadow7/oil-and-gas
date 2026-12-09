@@ -1,16 +1,16 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { Meta } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { DEPARTMENTS, Department } from '../../core/content';
 import { TranslatePipe } from '../../core/i18n';
-import { SITE_DESCRIPTION } from '../../core/site';
+import { usePageDescription } from '../../core/site';
 import { DepartmentCard } from '../../shared/department-card/department-card';
+import { PageHero } from '../../shared/page-hero/page-hero';
 
 @Component({
   selector: 'app-department-page',
-  imports: [RouterLink, TranslatePipe, DepartmentCard],
+  imports: [RouterLink, TranslatePipe, DepartmentCard, PageHero],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './department.scss',
   templateUrl: './department.html',
@@ -26,8 +26,6 @@ export class DepartmentPage {
   protected readonly isSoon = computed(() => this.department().status === 'soon');
 
   constructor() {
-    const meta = inject(Meta);
-    effect(() => meta.updateTag({ name: 'description', content: this.department().about[0] }));
-    inject(DestroyRef).onDestroy(() => meta.updateTag({ name: 'description', content: SITE_DESCRIPTION }));
+    usePageDescription(() => this.department().about[0]);
   }
 }

@@ -35,15 +35,15 @@ test.describe('الصفحة الرئيسية', () => {
     await expect(page.locator('#departments')).toBeInViewport();
   });
 
-  test('زر شروط القبول ينقل إلى قسم القبول', async ({ page }) => {
-    await page.getByRole('link', { name: 'شروط القبول' }).click();
-    await expect(page).toHaveURL(/#admission$/);
-    await expect(page.locator('#admission')).toBeInViewport();
+  test('زر شروط القبول يفتح صفحة القبول والتسجيل', async ({ page }) => {
+    await page.getByRole('link', { name: 'شروط القبول', exact: true }).click();
+    await expect(page).toHaveURL(/\/admission$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('القبول والتسجيل');
   });
 
   test('أهداف الروابط والأزرار لا تقل عن 44 بكسل', async ({ page }) => {
     for (const name of ['شروط القبول', 'تصفّح الأقسام', 'اسأل عن التسجيل']) {
-      const box = await page.getByRole('link', { name }).boundingBox();
+      const box = await page.getByRole('link', { name, exact: true }).boundingBox();
       expect(box?.height ?? 0, name).toBeGreaterThanOrEqual(44);
     }
   });
@@ -97,7 +97,7 @@ test.describe('بيانات التواصل والقبول', () => {
 
   test('قسم القبول يعرض المستندات المطلوبة', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('#admission li')).toHaveCount(6);
+    await expect(page.locator('#admission li')).toHaveCount(9);
   });
 
   test('لا توجد نصوص مؤقتة بين أقواس إلا التاريخ والأخبار', async ({ page }) => {
@@ -272,7 +272,7 @@ test.describe('صفحات الأقسام', () => {
       await page.goto(`/departments/${d.id}`);
       await expect(page).toHaveTitle(`${d.name} | معهد الزاوية العالي`);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(d.name);
-      await expect(page.locator('.dept-hero .badge')).toHaveCount(d.soon ? 1 : 0);
+      await expect(page.locator('.page-hero .badge')).toHaveCount(d.soon ? 1 : 0);
       await expect(page.locator('.pillar')).toHaveCount(d.pillars);
       await expect(page.getByRole('heading', { name: 'الرؤية', level: 2 })).toBeVisible();
       await expect(page.getByRole('heading', { name: 'الرسالة', level: 2 })).toBeVisible();
@@ -338,7 +338,68 @@ test.describe('صفحات الأقسام', () => {
       expect(box?.height ?? 0, name).toBeGreaterThanOrEqual(44);
     }
     await page.getByRole('link', { name: 'شروط القبول', exact: true }).click();
-    await expect(page).toHaveURL(/\/#admission$/);
-    await expect(page.locator('#admission')).toBeInViewport();
+    await expect(page).toHaveURL(/\/admission$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('القبول والتسجيل');
+  });
+});
+
+test.describe('صفحة القبول والتسجيل', () => {
+  test('تُحمَّل بعنوانها وأقسامها كاملة', async ({ page }) => {
+    await page.goto('/admission');
+    await expect(page).toHaveTitle('القبول والتسجيل | معهد الزاوية العالي');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('القبول والتسجيل');
+    for (const name of ['شروط القبول', 'المستندات المطلوبة', 'الدراسة والرسوم', 'الانتقال من معهد آخر', 'الأقسام', 'للاستفسار والتسجيل']) {
+      await expect(page.getByRole('heading', { name, level: 2, exact: true })).toBeVisible();
+    }
+    await expect(page.locator('#a-conditions ~ div li')).toHaveCount(9);
+    await expect(page.locator('#a-docs ~ div li')).toHaveCount(9);
+    await expect(page.locator('#a-transfer ~ div li')).toHaveCount(6);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  });
+
+  test('تعرض الأقسام الأربعة ووسم «قريباً» على قسمين فقط', async ({ page }) => {
+    await page.goto('/admission');
+    await expect(page.locator('app-department-card')).toHaveCount(4);
+    await expect(page.locator('app-department-card .badge')).toHaveCount(2);
+  });
+
+  test('رابط «القبول» في القائمة يفتح الصفحة (وعلى الجوال بعد فتح القائمة)', async ({ page }) => {
+    await page.goto('/');
+    const toggle = page.getByRole('button', { name: 'القائمة', exact: true });
+    if (await toggle.isVisible()) await toggle.click();
+    await page.getByRole('navigation', { name: 'القائمة الرئيسية' }).getByRole('link', { name: 'القبول' }).click();
+    await expect(page).toHaveURL(/\/admission$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('القبول والتسجيل');
+  });
+
+  test('رابط «شروط القبول والتسجيل بالتفصيل» في الرئيسية يفتحها', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('link', { name: 'شروط القبول والتسجيل بالتفصيل' }).click();
+    await expect(page).toHaveURL(/\/admission$/);
+  });
+
+  test('الوصف يتغير في الصفحة ويعود وصف الموقع عند الرجوع للرئيسية', async ({ page }) => {
+    await page.goto('/');
+    const home = await page.locator('meta[name="description"]').getAttribute('content');
+    await page.goto('/admission');
+    const adm = await page.locator('meta[name="description"]').getAttribute('content');
+    expect(adm).not.toBe(home);
+    await page.getByRole('link', { name: 'الصفحة الرئيسية', exact: true }).first().click();
+    await expect(page).toHaveURL(/\/$/);
+    expect(await page.locator('meta[name="description"]').getAttribute('content')).toBe(home);
+  });
+
+  test('لا أقواس مؤقتة ولا تمرير أفقي، وزر التواصل 44px ويصل إلى التذييل', async ({ page }) => {
+    await page.goto('/admission');
+    expect(await page.locator('main').innerText()).not.toContain('[');
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+    const button = page.getByRole('link', { name: 'بيانات التواصل' });
+    expect((await button.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+    await button.click();
+    await expect(page).toHaveURL(/\/admission#contact$/);
+    await expect(page.locator('footer#contact')).toBeInViewport();
   });
 });

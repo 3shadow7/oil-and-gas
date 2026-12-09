@@ -1,0 +1,44 @@
+.list {
+  margin: 0;
+  padding-inline-start: 28px;
+  font-size: 18px;
+  color: var(--text-2);
+
+  li {
+    margin-block-end: 12px;
+  }
+
+  li:last-child {
+    margin-block-end: 0;
+  }
+}
+
+.note {
+  margin: 12px 0 0;
+  max-width: 680px;
+  font-size: 18px;
+  color: var(--text-2);
+}
+
+.note--tight {
+  margin-block-start: 4px;
+}
+
+.section__title--spaced {
+  margin-block-end: 16px;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-block-start: 32px;
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}

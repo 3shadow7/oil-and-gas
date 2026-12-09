@@ -21,13 +21,13 @@ describe('DepartmentPage', () => {
     expect(el.querySelector('h1')?.textContent).toContain(dept.name);
     expect(el.textContent).toContain(dept.vision);
     expect(el.textContent).toContain(dept.mission);
-    expect(el.querySelector('.dept-hero .badge')).toBeNull();
+    expect(el.querySelector('.page-hero .badge')).toBeNull();
   });
 
   it('shows the "soon" badge and the not-active note for an inactive department', async () => {
     const el = await open('it');
-    expect(el.querySelector('.dept-hero .badge')?.textContent?.trim()).toBe('قريباً');
-    expect(el.querySelector('.dept-hero__note')).toBeTruthy();
+    expect(el.querySelector('.page-hero .badge')?.textContent?.trim()).toBe('قريباً');
+    expect(el.querySelector('.page-hero__lead')).toBeTruthy();
   });
 
   it('lists the other three departments as cards', async () => {

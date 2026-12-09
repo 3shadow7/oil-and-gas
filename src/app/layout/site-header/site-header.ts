@@ -31,15 +31,26 @@ import { TranslatePipe } from '../../core/i18n';
         [class.nav--open]="open()"
         [attr.aria-label]="'nav.label' | t"
       >
-        @for (item of items; track item) {
-          <a routerLink="/" [fragment]="item" (click)="close()">{{ 'nav.' + item | t }}</a>
+        @for (item of items; track item.key) {
+          <a
+            [routerLink]="item.path ?? '/'"
+            [fragment]="item.path ? undefined : item.key"
+            (click)="close()"
+            >{{ 'nav.' + item.key | t }}</a
+          >
         }
       </nav>
     </header>
   `,
 })
 export class SiteHeader {
-  protected readonly items = ['about', 'departments', 'admission', 'news', 'contact'] as const;
+  protected readonly items: readonly { key: string; path?: string }[] = [
+    { key: 'about' },
+    { key: 'departments' },
+    { key: 'admission', path: '/admission' },
+    { key: 'news' },
+    { key: 'contact' },
+  ];
   protected readonly open = signal(false);
   private readonly menuButton = viewChild.required<ElementRef<HTMLButtonElement>>('menuButton');
 

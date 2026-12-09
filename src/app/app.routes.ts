@@ -8,6 +8,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/home/home').then((m) => m.Home),
   },
   {
+    path: 'admission',
+    title: 'القبول والتسجيل | معهد الزاوية العالي',
+    loadComponent: () => import('./pages/admission/admission').then((m) => m.AdmissionPage),
+  },
+  {
     path: 'departments/:id',
     // معرّف غير معروف يسقط إلى صفحة 404
     canMatch: [(_route, segments) => DEPARTMENTS.some((d) => d.id === segments[1]?.path)],

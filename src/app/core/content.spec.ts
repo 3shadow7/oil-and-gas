@@ -1,4 +1,4 @@
-import { ADMISSION_DOCS, DEPARTMENTS } from './content';
+import { ADMISSION, DEPARTMENTS } from './content';
 
 describe('content', () => {
   it('every department has the fields the department page needs', () => {
@@ -17,7 +17,10 @@ describe('content', () => {
     for (const id of ids) expect(id).toMatch(/^[a-z-]+$/);
   });
 
-  it('keeps the six admission documents', () => {
-    expect(ADMISSION_DOCS.length).toBe(6);
+  it('has the admission conditions, documents, study notes and transfer rules', () => {
+    expect(ADMISSION.conditions.length).toBe(9);
+    expect(ADMISSION.documents.length).toBe(9);
+    expect(ADMISSION.study.length).toBeGreaterThan(0);
+    expect(ADMISSION.transfer.length).toBe(6);
   });
 });

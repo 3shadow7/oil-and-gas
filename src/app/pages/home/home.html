@@ -3,7 +3,7 @@
     <h1>{{ 'hero.title' | t }}</h1>
     <p>{{ 'hero.text' | t }}</p>
     <div class="hero__actions">
-      <a class="btn btn--primary" routerLink="/" fragment="admission">{{ 'hero.ctaAdmission' | t }}</a>
+      <a class="btn btn--primary" routerLink="/admission">{{ 'hero.ctaAdmission' | t }}</a>
       <a class="btn btn--outline" routerLink="/" fragment="departments">{{ 'hero.ctaDepartments' | t }}</a>
     </div>
   </div>
@@ -47,7 +47,10 @@
       }
     </ul>
     <p class="split__lead">{{ 'admission.fees' | t }}</p>
-    <a class="btn btn--dark" routerLink="/" fragment="contact">{{ 'admission.cta' | t }}</a>
+    <div class="split__actions">
+      <a class="btn btn--dark" routerLink="/" fragment="contact">{{ 'admission.cta' | t }}</a>
+      <a class="link-more" routerLink="/admission">{{ 'admission.more' | t }}</a>
+    </div>
   </div>
 </section>
 

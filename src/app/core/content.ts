@@ -1,5 +1,5 @@
 import departmentsJson from '../../content/ar/departments.json';
-import admissionDocsJson from '../../content/ar/admission-docs.json';
+import admissionJson from '../../content/ar/admission.json';
 import contactJson from '../../content/ar/contact.json';
 import newsJson from '../../content/ar/news.json';
 
@@ -34,4 +34,11 @@ export interface Contact {
 
 export const CONTACT: Contact = contactJson;
 
-export const ADMISSION_DOCS: readonly string[] = admissionDocsJson;
+export interface Admission {
+  conditions: readonly string[];
+  documents: readonly string[];
+  study: readonly string[];
+  transfer: readonly string[];
+}
+
+export const ADMISSION: Admission = admissionJson;

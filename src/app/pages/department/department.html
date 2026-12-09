@@ -1,17 +1,13 @@
-<section class="dept-hero">
-  <div class="dept-hero__inner">
-    <a class="dept-hero__back" routerLink="/" fragment="departments">{{ 'department.back' | t }}</a>
-    <div class="dept-hero__title">
-      <h1>{{ department().name }}</h1>
-      @if (isSoon()) {
-        <span class="badge badge--on-dark">{{ 'departments.soon' | t }}</span>
-      }
-    </div>
-    @if (isSoon()) {
-      <p class="dept-hero__note">{{ 'department.soonNote' | t }}</p>
-    }
-  </div>
-</section>
+<app-page-hero
+  [title]="department().name"
+  [backLabel]="'department.back' | t"
+  backFragment="departments"
+  [lead]="isSoon() ? ('department.soonNote' | t) : ''"
+>
+  @if (isSoon()) {
+    <span badge class="badge badge--on-dark">{{ 'departments.soon' | t }}</span>
+  }
+</app-page-hero>
 
 <section class="section split" aria-labelledby="d-about">
   <h2 id="d-about" class="section__title split__title">{{ 'department.about' | t }}</h2>
@@ -53,7 +49,7 @@
   <div class="section__inner cta">
     <h2 id="d-cta" class="section__title">{{ 'department.cta' | t }}</h2>
     <div class="cta__actions">
-      <a class="btn btn--dark" routerLink="/" fragment="admission">{{ 'department.ctaAdmission' | t }}</a>
+      <a class="btn btn--dark" routerLink="/admission">{{ 'department.ctaAdmission' | t }}</a>
       <a class="link-more" [routerLink]="[]" fragment="contact">{{ 'department.ctaContact' | t }}</a>
     </div>
   </div>

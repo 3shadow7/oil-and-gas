@@ -15,6 +15,9 @@ describe('SiteHeader', () => {
     expect(logo?.getAttribute('src')).toBe('assets/logo.png');
     expect(logo?.getAttribute('alt')).toBe('شعار معهد الزاوية العالي');
     expect(el.querySelectorAll('nav a').length).toBe(5);
+    const hrefs = Array.from(el.querySelectorAll('nav a')).map((a) => a.getAttribute('href'));
+    expect(hrefs).toContain('/admission');
+    expect(hrefs).toContain('/#departments');
   });
 
   describe('mobile menu', () => {

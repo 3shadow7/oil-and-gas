@@ -2,40 +2,6 @@
   margin-block-end: 48px;
 }
 
-.pillars {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-}
-
-.pillar {
-  flex: 1 1 320px;
-  padding: 32px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-block-start: 5px solid var(--sea);
-
-  h2 {
-    margin: 0 0 12px;
-    font-size: 28px;
-    line-height: 1.35;
-  }
-
-  p {
-    margin: 0;
-    font-size: 17px;
-    color: var(--text-2);
-  }
-}
-
-.cta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-
 .cta__actions {
   display: flex;
   flex-wrap: wrap;

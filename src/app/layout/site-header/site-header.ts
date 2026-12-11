@@ -45,7 +45,7 @@ import { TranslatePipe } from '../../core/i18n';
 })
 export class SiteHeader {
   protected readonly items: readonly { key: string; path?: string }[] = [
-    { key: 'about' },
+    { key: 'about', path: '/about' },
     { key: 'departments' },
     { key: 'admission', path: '/admission' },
     { key: 'news' },

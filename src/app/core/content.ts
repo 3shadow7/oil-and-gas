@@ -1,4 +1,5 @@
 import departmentsJson from '../../content/ar/departments.json';
+import aboutJson from '../../content/ar/about.json';
 import admissionJson from '../../content/ar/admission.json';
 import contactJson from '../../content/ar/contact.json';
 import newsJson from '../../content/ar/news.json';
@@ -42,3 +43,15 @@ export interface Admission {
 }
 
 export const ADMISSION: Admission = admissionJson;
+
+export interface About {
+  summary: readonly string[];
+  facts: readonly { label: string; value: string }[];
+  vision: string;
+  mission: string;
+  values: string;
+  facilitiesIntro: string;
+  facilities: readonly string[];
+}
+
+export const ABOUT: About = aboutJson;

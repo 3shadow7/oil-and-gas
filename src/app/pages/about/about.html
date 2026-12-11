@@ -1,0 +1,87 @@
+<app-page-hero
+  [title]="'aboutPage.title' | t"
+  [backLabel]="'aboutPage.back' | t"
+  [lead]="'aboutPage.lead' | t"
+/>
+
+<section class="section" aria-labelledby="b-summary">
+  <div class="split">
+    <h2 id="b-summary" class="section__title split__title">{{ 'aboutPage.summary' | t }}</h2>
+    <div class="split__body split__body--muted">
+      @for (p of about.summary; track p) {
+        <p>{{ p }}</p>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--white" aria-labelledby="b-facts">
+  <div class="split">
+    <h2 id="b-facts" class="section__title split__title">{{ 'aboutPage.facts' | t }}</h2>
+    <dl class="facts">
+      @for (f of about.facts; track f.label) {
+        <div class="fact">
+          <dt>{{ f.label }}</dt>
+          <dd>{{ f.value }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="b-identity">
+  <div class="section__inner">
+    <h2 id="b-identity" class="section__title section__title--spaced">{{ 'aboutPage.identity' | t }}</h2>
+    <div class="pillars">
+      <article class="pillar">
+        <h3>{{ 'aboutPage.vision' | t }}</h3>
+        <p>{{ about.vision }}</p>
+      </article>
+      <article class="pillar">
+        <h3>{{ 'aboutPage.mission' | t }}</h3>
+        <p>{{ about.mission }}</p>
+      </article>
+      <article class="pillar">
+        <h3>{{ 'aboutPage.values' | t }}</h3>
+        <p>{{ about.values }}</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white" aria-labelledby="b-facilities">
+  <div class="split">
+    <h2 id="b-facilities" class="section__title split__title">{{ 'aboutPage.facilities' | t }}</h2>
+    <div class="split__body">
+      <p class="split__lead">{{ about.facilitiesIntro }}</p>
+      <ul class="list">
+        @for (f of about.facilities; track f) {
+          <li>{{ f }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="b-depts">
+  <div class="section__inner">
+    <h2 id="b-depts" class="section__title section__title--spaced">{{ 'aboutPage.departments' | t }}</h2>
+    <p class="note">{{ 'aboutPage.departmentsNote' | t }}</p>
+    <div class="grid">
+      @for (d of departments; track d.id) {
+        <app-department-card [department]="d" />
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--white" aria-labelledby="b-cta">
+  <div class="section__inner cta">
+    <div>
+      <h2 id="b-cta" class="section__title">{{ 'aboutPage.cta' | t }}</h2>
+      <p class="note">{{ 'aboutPage.ctaText' | t }}</p>
+      <p class="note note--tight">{{ 'aboutPage.address' | t }}: {{ contact.address }}</p>
+    </div>
+    <a class="btn btn--dark" [routerLink]="[]" fragment="contact">{{ 'aboutPage.ctaButton' | t }}</a>
+  </div>
+</section>

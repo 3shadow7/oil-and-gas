@@ -16,6 +16,7 @@ describe('SiteHeader', () => {
     expect(logo?.getAttribute('alt')).toBe('شعار معهد الزاوية العالي');
     expect(el.querySelectorAll('nav a').length).toBe(5);
     const hrefs = Array.from(el.querySelectorAll('nav a')).map((a) => a.getAttribute('href'));
+    expect(hrefs).toContain('/about');
     expect(hrefs).toContain('/admission');
     expect(hrefs).toContain('/#departments');
   });
@@ -63,7 +64,7 @@ describe('SiteHeader', () => {
       const { fixture, button, nav } = await create();
       button.click();
       await fixture.whenStable();
-      (nav.querySelector('a') as HTMLAnchorElement).click();
+      (nav.querySelector('a[href="/#departments"]') as HTMLAnchorElement).click();
       await fixture.whenStable();
       expect(button.getAttribute('aria-expanded')).toBe('false');
     });

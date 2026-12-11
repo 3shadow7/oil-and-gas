@@ -35,8 +35,14 @@ describe('DepartmentPage', () => {
     expect(el.querySelectorAll('app-department-card').length).toBe(3);
   });
 
-  it('hides the goals block when the institute documents give none', async () => {
-    const el = await open('environmental');
-    expect(el.querySelectorAll('.pillar').length).toBe(2);
-  });
+  for (const d of DEPARTMENTS) {
+    it(`shows vision, mission and goals for ${d.id}`, async () => {
+      const el = await open(d.id);
+      expect(el.querySelectorAll('.pillar').length).toBe(3);
+      expect(el.textContent).toContain(d.vision);
+      expect(el.textContent).toContain(d.mission);
+      expect(el.textContent).toContain(d.goals);
+    });
+  }
+
 });

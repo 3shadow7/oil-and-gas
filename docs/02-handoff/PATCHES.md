@@ -29,3 +29,4 @@
 | 0022 | 0022-soon-badge.patch | add soon badge | 2026-12-08 |
 | 0023 | 0023-department-pages.patch | add department pages | 2026-12-09 |
 | 0024 | 0024-admission-page.patch | add admission page | 2026-12-09 |
+| 0025 | 0025-about-page.patch | add about page | 2026-12-10 |

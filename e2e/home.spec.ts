@@ -262,7 +262,7 @@ test.describe('وسم «قريباً» على الأقسام غير المفعّ
 const DEPARTMENT_PAGES = [
   { id: 'chemical', name: 'الهندسة الكيميائية', soon: true, pillars: 3 },
   { id: 'petroleum', name: 'الهندسة النفطية', soon: false, pillars: 3 },
-  { id: 'environmental', name: 'البيئة والسلامة المهنية', soon: false, pillars: 2 },
+  { id: 'environmental', name: 'البيئة والسلامة المهنية', soon: false, pillars: 3 },
   { id: 'it', name: 'تقنية المعلومات', soon: true, pillars: 3 },
 ];
 
@@ -401,5 +401,74 @@ test.describe('صفحة القبول والتسجيل', () => {
     await button.click();
     await expect(page).toHaveURL(/\/admission#contact$/);
     await expect(page.locator('footer#contact')).toBeInViewport();
+  });
+});
+
+test.describe('صفحة عن المعهد', () => {
+  test('تُحمَّل بعنوانها وأقسامها كاملة', async ({ page }) => {
+    await page.goto('/about');
+    await expect(page).toHaveTitle('عن المعهد | معهد الزاوية العالي');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('عن المعهد');
+    for (const name of ['نبذة عن المعهد', 'المعهد في سطور', 'الرؤية والرسالة والقيم', 'المرافق والخدمات', 'التخصصات', 'للتعرف على المعهد أكثر']) {
+      await expect(page.getByRole('heading', { name, level: 2, exact: true })).toBeVisible();
+    }
+    await expect(page.locator('#b-summary ~ div p')).toHaveCount(3);
+    await expect(page.locator('.fact')).toHaveCount(6);
+    await expect(page.locator('.fact').filter({ hasText: 'سنة التأسيس' })).toContainText('2019');
+    await expect(page.locator('.pillar')).toHaveCount(3);
+    for (const name of ['الرؤية', 'الرسالة', 'القيم']) {
+      await expect(page.getByRole('heading', { name, level: 3, exact: true })).toBeVisible();
+    }
+    await expect(page.locator('#b-facilities ~ div li')).toHaveCount(7);
+    await expect(page.locator('app-department-card')).toHaveCount(4);
+    await expect(page.locator('app-department-card .badge')).toHaveCount(2);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  });
+
+  test('رابط «عن المعهد» في القائمة يفتح الصفحة (وعلى الجوال بعد فتح القائمة)', async ({ page }) => {
+    await page.goto('/');
+    const toggle = page.getByRole('button', { name: 'القائمة', exact: true });
+    if (await toggle.isVisible()) await toggle.click();
+    await page.getByRole('navigation', { name: 'القائمة الرئيسية' }).getByRole('link', { name: 'عن المعهد' }).click();
+    await expect(page).toHaveURL(/\/about$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('عن المعهد');
+  });
+
+  test('رابط «المزيد عن المعهد» في الرئيسية يفتحها', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('link', { name: 'المزيد عن المعهد' }).click();
+    await expect(page).toHaveURL(/\/about$/);
+  });
+
+  test('الوصف يتغير في الصفحة ويعود وصف الموقع عند الرجوع للرئيسية', async ({ page }) => {
+    await page.goto('/');
+    const home = await page.locator('meta[name="description"]').getAttribute('content');
+    await page.goto('/about');
+    expect(await page.locator('meta[name="description"]').getAttribute('content')).not.toBe(home);
+    await page.getByRole('link', { name: 'الصفحة الرئيسية', exact: true }).first().click();
+    await expect(page).toHaveURL(/\/$/);
+    expect(await page.locator('meta[name="description"]').getAttribute('content')).toBe(home);
+  });
+
+  test('لا أقواس مؤقتة ولا تمرير أفقي، وزر التواصل 44px ويصل للتذييل', async ({ page }) => {
+    await page.goto('/about');
+    expect(await page.locator('main').innerText()).not.toContain('[');
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+    const button = page.getByRole('link', { name: 'بيانات التواصل' });
+    expect((await button.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+    await button.click();
+    await expect(page).toHaveURL(/\/about#contact$/);
+    await expect(page.locator('footer#contact')).toBeInViewport();
+  });
+
+  test('عناوين الأقسام الفاتحة والبيضاء على نفس الحافة', async ({ page }) => {
+    await page.goto('/about');
+    const edges = await page.locator('.split__title').evaluateAll((els) =>
+      els.map((el) => Math.round(el.getBoundingClientRect().right)),
+    );
+    expect(new Set(edges).size).toBe(1);
   });
 });

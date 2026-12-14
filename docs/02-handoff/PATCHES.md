@@ -30,3 +30,4 @@
 | 0023 | 0023-department-pages.patch | add department pages | 2026-12-09 |
 | 0024 | 0024-admission-page.patch | add admission page | 2026-12-09 |
 | 0025 | 0025-about-page.patch | add about page | 2026-12-10 |
+| 0026 | 0026-fix-site-texts.patch | fix site texts | 2026-12-10 |

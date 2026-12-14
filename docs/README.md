@@ -197,6 +197,7 @@ git push
 | [02-handoff/PATCHES.md](02-handoff/PATCHES.md) | للجميع | سجل كل الـ patches بأرقامها |
 | [01-plan/PLAN.md](01-plan/PLAN.md) | للجميع | الخطة الكاملة |
 | [05-decisions/DECISIONS.md](05-decisions/DECISIONS.md) | للجميع | ما تم اعتماده وما ينتظر |
+| [05-decisions/CONTENT-SOURCES.md](05-decisions/CONTENT-SOURCES.md) | للجميع | مصدر كل نص في الموقع وما لا تذكره الوثائق |
 | [04-quality/QUALITY-ESSENTIALS.md](04-quality/QUALITY-ESSENTIALS.md) | للجميع | أساسيات الجودة |
 | [06-design/README.md](06-design/README.md) | للجميع | مرجع تصميم الموقع (ألوان، خطوط، مكونات) |
 | [03-guides/RUN.md](03-guides/RUN.md) | للمتقدم | أوامر التشغيل والبناء |

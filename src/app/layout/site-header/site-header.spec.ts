@@ -17,6 +17,7 @@ describe('SiteHeader', () => {
     expect(el.querySelectorAll('nav a').length).toBe(5);
     const hrefs = Array.from(el.querySelectorAll('nav a')).map((a) => a.getAttribute('href'));
     expect(hrefs).toContain('/about');
+    expect(hrefs).toContain('/contact');
     expect(hrefs).toContain('/admission');
     expect(hrefs).toContain('/#departments');
   });

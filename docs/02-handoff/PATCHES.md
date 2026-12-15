@@ -31,3 +31,4 @@
 | 0024 | 0024-admission-page.patch | add admission page | 2026-12-09 |
 | 0025 | 0025-about-page.patch | add about page | 2026-12-10 |
 | 0026 | 0026-fix-site-texts.patch | fix site texts | 2026-12-10 |
+| 0027 | 0027-contact-page.patch | add contact page | 2026-12-10 |

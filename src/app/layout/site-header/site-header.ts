@@ -49,7 +49,7 @@ export class SiteHeader {
     { key: 'departments' },
     { key: 'admission', path: '/admission' },
     { key: 'news' },
-    { key: 'contact' },
+    { key: 'contact', path: '/contact' },
   ];
   protected readonly open = signal(false);
   private readonly menuButton = viewChild.required<ElementRef<HTMLButtonElement>>('menuButton');

@@ -1,0 +1,50 @@
+<app-page-hero
+  [title]="'contactPage.title' | t"
+  [backLabel]="'contactPage.back' | t"
+  [lead]="'contactPage.lead' | t"
+/>
+
+<section class="section" aria-labelledby="c-details">
+  <div class="split">
+    <h2 id="c-details" class="section__title split__title">{{ 'contactPage.details' | t }}</h2>
+    <dl class="facts">
+      <div class="fact">
+        <dt>{{ 'contactPage.address' | t }}</dt>
+        <dd>{{ contact.address }}</dd>
+      </div>
+      <div class="fact">
+        <dt>{{ 'contactPage.phone' | t }}</dt>
+        <dd>
+          @for (ph of contact.phones; track ph.tel; let last = $last) {
+            <a class="contact-link" [href]="'tel:' + ph.tel"
+              ><bdi dir="ltr">{{ ph.label }}</bdi></a
+            >@if (!last) {
+              <span aria-hidden="true"> / </span>
+            }
+          }
+        </dd>
+      </div>
+      <div class="fact">
+        <dt>{{ 'contactPage.email' | t }}</dt>
+        <dd>
+          <a class="contact-link" [href]="'mailto:' + contact.email"
+            ><bdi dir="ltr">{{ contact.email }}</bdi></a
+          >
+        </dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="section section--white" aria-labelledby="c-apply">
+  <div class="split">
+    <h2 id="c-apply" class="section__title split__title">{{ 'contactPage.apply' | t }}</h2>
+    <div class="split__body">
+      <p class="split__lead">{{ 'contactPage.applyText' | t }}</p>
+      <div class="split__actions">
+        <a class="btn btn--dark" routerLink="/admission">{{ 'contactPage.applyButton' | t }}</a>
+        <a class="link-more" routerLink="/" fragment="departments">{{ 'contactPage.departments' | t }}</a>
+      </div>
+    </div>
+  </div>
+</section>

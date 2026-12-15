@@ -13,6 +13,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/about/about').then((m) => m.AboutPage),
   },
   {
+    path: 'contact',
+    title: 'التواصل | معهد الزاوية العالي',
+    loadComponent: () => import('./pages/contact/contact').then((m) => m.ContactPage),
+  },
+  {
     path: 'admission',
     title: 'القبول والتسجيل | معهد الزاوية العالي',
     loadComponent: () => import('./pages/admission/admission').then((m) => m.AdmissionPage),

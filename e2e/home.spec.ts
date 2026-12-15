@@ -472,3 +472,63 @@ test.describe('صفحة عن المعهد', () => {
     expect(new Set(edges).size).toBe(1);
   });
 });
+
+test.describe('صفحة التواصل', () => {
+  test('تُحمَّل ببيانات التواصل كروابط، دون ساعات دوام لأنها غير مذكورة في الوثائق', async ({ page }) => {
+    await page.goto('/contact');
+    await expect(page).toHaveTitle('التواصل | معهد الزاوية العالي');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('التواصل');
+    const main = page.locator('main');
+    await expect(main).toContainText('مدخل الزاوية الشرقي');
+    await expect(main.locator('a[href^="tel:"]')).toHaveCount(2);
+    await expect(main.locator('a[href="tel:+218913607591"]')).toBeVisible();
+    await expect(main.locator('a[href="mailto:zog@edu.ly"]')).toBeVisible();
+    expect(await main.innerText()).not.toContain('[');
+    expect(await main.innerText()).not.toContain('ساعات');
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  });
+
+  test('روابط الاتصال والبريد بارتفاع 44px على الأقل', async ({ page }) => {
+    await page.goto('/contact');
+    for (const link of await page.locator('main a.contact-link').all()) {
+      expect((await link.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+    }
+  });
+
+  test('رابط «التواصل» في القائمة يفتح الصفحة (وعلى الجوال بعد فتح القائمة)', async ({ page }) => {
+    await page.goto('/');
+    const toggle = page.getByRole('button', { name: 'القائمة', exact: true });
+    if (await toggle.isVisible()) await toggle.click();
+    await page.getByRole('navigation', { name: 'القائمة الرئيسية' }).getByRole('link', { name: 'التواصل' }).click();
+    await expect(page).toHaveURL(/\/contact$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('التواصل');
+  });
+
+  test('زر «شروط القبول والتسجيل» يفتح صفحة القبول', async ({ page }) => {
+    await page.goto('/contact');
+    await page.getByRole('link', { name: 'شروط القبول والتسجيل', exact: true }).click();
+    await expect(page).toHaveURL(/\/admission$/);
+  });
+
+  test('الوصف يتغير ويعود وصف الموقع عند الرجوع للرئيسية، ولا تمرير أفقي', async ({ page }) => {
+    await page.goto('/');
+    const home = await page.locator('meta[name="description"]').getAttribute('content');
+    await page.goto('/contact');
+    expect(await page.locator('meta[name="description"]').getAttribute('content')).not.toBe(home);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+    await page.getByRole('link', { name: 'الصفحة الرئيسية', exact: true }).first().click();
+    await expect(page).toHaveURL(/\/$/);
+    expect(await page.locator('meta[name="description"]').getAttribute('content')).toBe(home);
+  });
+
+  test('عناوين الأقسام على نفس الحافة', async ({ page }) => {
+    await page.goto('/contact');
+    const edges = await page.locator('.split__title').evaluateAll((els) =>
+      els.map((el) => Math.round(el.getBoundingClientRect().right)),
+    );
+    expect(new Set(edges).size).toBe(1);
+  });
+});

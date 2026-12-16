@@ -11,7 +11,17 @@ import { TranslatePipe } from '../../core/i18n';
     <footer id="contact" class="footer">
       <div class="footer__inner">
         <div class="footer__col footer__col--wide">
-          <img class="footer__logo" src="assets/logo.png" width="146" height="96" [alt]="'brand.logoAlt' | t" />
+          <img
+            class="footer__logo"
+            src="assets/logo-200.png"
+            srcset="assets/logo-200.png 200w, assets/logo-300.png 300w, assets/logo.png 378w"
+            sizes="146px"
+            width="146"
+            height="96"
+            loading="lazy"
+            decoding="async"
+            [alt]="'brand.logoAlt' | t"
+          />
           <h2>{{ 'footer.contactTitle' | t }}</h2>
           <p class="footer__line">{{ contact.address }}</p>
           <p class="footer__line">

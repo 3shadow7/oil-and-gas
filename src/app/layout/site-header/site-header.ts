@@ -11,7 +11,16 @@ import { TranslatePipe } from '../../core/i18n';
   template: `
     <header class="header">
       <a class="brand" routerLink="/" [attr.aria-label]="'brand.home' | t">
-        <img class="brand__logo" src="assets/logo.png" width="97" height="64" [alt]="'brand.logoAlt' | t" />
+        <img
+          class="brand__logo"
+          src="assets/logo-200.png"
+          srcset="assets/logo-200.png 200w, assets/logo-300.png 300w, assets/logo.png 378w"
+          sizes="97px"
+          width="97"
+          height="64"
+          fetchpriority="high"
+          [alt]="'brand.logoAlt' | t"
+        />
         <span>{{ 'brand.line1' | t }}<br />{{ 'brand.line2' | t }}</span>
       </a>
       <button

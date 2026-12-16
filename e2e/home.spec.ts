@@ -70,8 +70,11 @@ test.describe('الشعار الرسمي', () => {
     const logos = page.getByRole('img', { name: 'شعار معهد الزاوية العالي' });
     await expect(logos).toHaveCount(2);
     for (const logo of await logos.all()) {
+      await logo.scrollIntoViewIfNeeded(); // شعار التذييل يُحمَّل كسولاً عند الاقتراب منه
       await expect(logo).toBeVisible();
-      expect(await logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+      await expect
+        .poll(() => logo.evaluate((img: HTMLImageElement) => img.naturalWidth))
+        .toBeGreaterThan(0);
     }
     // ارتفاع الصورة نفسها (بدون حشوة المربع الأبيض في التذييل)
     const sizes = await logos.evaluateAll((imgs) =>

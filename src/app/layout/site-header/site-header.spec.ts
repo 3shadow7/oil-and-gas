@@ -12,7 +12,8 @@ describe('SiteHeader', () => {
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
     const logo = el.querySelector('img.brand__logo');
-    expect(logo?.getAttribute('src')).toBe('assets/logo.png');
+    expect(logo?.getAttribute('srcset')).toContain('assets/logo-200.png 200w');
+    expect(logo?.getAttribute('srcset')).toContain('assets/logo.png 378w');
     expect(logo?.getAttribute('alt')).toBe('شعار معهد الزاوية العالي');
     expect(el.querySelectorAll('nav a').length).toBe(5);
     const hrefs = Array.from(el.querySelectorAll('nav a')).map((a) => a.getAttribute('href'));

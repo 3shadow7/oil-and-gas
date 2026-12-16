@@ -60,7 +60,7 @@
   }
 
   &:focus-visible {
-    outline: 3px solid var(--amber);
+    outline: 3px solid var(--focus-ring);
     outline-offset: 3px;
   }
 }
@@ -143,5 +143,18 @@
     &:last-child {
       border-block-end: 0;
     }
+  }
+}
+
+@media (forced-colors: active) {
+  .menu-btn__bars,
+  .menu-btn__bars::before,
+  .menu-btn__bars::after {
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
+
+  .menu-btn[aria-expanded='true'] .menu-btn__bars {
+    background: transparent;
   }
 }

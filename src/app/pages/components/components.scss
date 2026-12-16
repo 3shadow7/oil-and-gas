@@ -92,6 +92,7 @@
 }
 
 .panel--dark {
+  --focus-ring: var(--amber);
   background: var(--ink);
   border-color: var(--ink);
   color: var(--white);

@@ -32,3 +32,4 @@
 | 0025 | 0025-about-page.patch | add about page | 2026-12-10 |
 | 0026 | 0026-fix-site-texts.patch | fix site texts | 2026-12-10 |
 | 0027 | 0027-contact-page.patch | add contact page | 2026-12-10 |
+| 0028 | 0028-accessibility-checks.patch | accessibility checks | 2026-12-16 |

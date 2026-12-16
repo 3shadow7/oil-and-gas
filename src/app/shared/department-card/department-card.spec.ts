@@ -42,4 +42,9 @@ describe('DepartmentCard', () => {
     const el = await render({ ...base, id: 'petroleum' });
     expect(el.querySelector('a.link-more')?.getAttribute('href')).toBe('/departments/petroleum');
   });
+
+  it('gives each "details" link a name that includes the department, so links differ out of context', async () => {
+    const el = await render({ ...base, name: 'الهندسة النفطية' });
+    expect(el.querySelector('a.link-more')?.getAttribute('aria-label')).toBe('تفاصيل القسم: الهندسة النفطية');
+  });
 });

@@ -22,7 +22,7 @@ a {
 
   &:focus-visible,
   &:focus-visible:hover {
-    outline: 3px solid var(--amber);
+    outline: 3px solid var(--focus-ring);
     outline-offset: 3px;
   }
 }

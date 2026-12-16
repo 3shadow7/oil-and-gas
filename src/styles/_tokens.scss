@@ -11,6 +11,8 @@
   --text-2: #3f5560;
   --text-on-dark: #d3e0e6;
   --layer-1: #1e4a5e;
+  /* حلقة التركيز: داكنة على الخلفية الفاتحة (3:1 على الأقل)، وتصير كهرمانية داخل الأقسام الداكنة */
+  --focus-ring: var(--ink);
 
   --font-head: 'Amiri', serif;
   --font-body: 'IBM Plex Sans Arabic', sans-serif;

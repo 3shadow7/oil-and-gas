@@ -1,0 +1,24 @@
+.login {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 56px var(--gutter);
+  background: var(--surface);
+}
+
+.login__logo {
+  display: block;
+  margin-block-end: 20px;
+}
+
+.login__submit {
+  width: 100%;
+  justify-content: center;
+  margin-block-end: 16px;
+}
+
+@media (max-width: 720px) {
+  .login {
+    padding-block: 32px;
+  }
+}

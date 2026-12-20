@@ -7,6 +7,9 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Prerender,
     getPrerenderParams: async () => DEPARTMENTS.map((d) => ({ id: d.id })),
   },
+  // اللوحة تُرسم في المتصفح فقط (لا توليد مسبق ولا خادم)
+  { path: 'admin', renderMode: RenderMode.Client },
+  { path: 'admin/**', renderMode: RenderMode.Client },
   {
     path: '**',
     renderMode: RenderMode.Prerender,

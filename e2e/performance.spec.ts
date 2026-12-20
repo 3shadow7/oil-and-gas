@@ -21,13 +21,31 @@ test.describe('ميزانية الأداء', () => {
       });
       await page.goto(path, { waitUntil: 'networkidle' });
       // قبل الضغط (الخادم هنا لا يضغط)؛ الاستضافة تضغط فيصغر الجافاسكربت إلى ثلثه تقريباً
-      expect(sizes.js, 'js').toBeLessThanOrEqual(350 * KB);
+      expect(sizes.js, 'js').toBeLessThanOrEqual(330 * KB);
       expect(sizes.css, 'css').toBeLessThanOrEqual(20 * KB);
       expect(sizes.font, 'fonts').toBeLessThanOrEqual(350 * KB);
       expect(sizes.image, 'images').toBeLessThanOrEqual(40 * KB);
       expect(sizes.all, 'total').toBeLessThanOrEqual(800 * KB);
     });
   }
+
+  test('كود لوحة التحكم لا يصل إلى زوار الموقع', async ({ page }) => {
+    const bodies: string[] = [];
+    page.on('response', async (res) => {
+      if ((res.headers()['content-type'] ?? '').includes('javascript')) {
+        try {
+          bodies.push(await res.text());
+        } catch {
+          /* طلب أُلغي */
+        }
+      }
+    });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const all = bodies.join('\n');
+    // عنوانا صفحتين في إعداد المسارات مقبولان في الحزمة الرئيسية، أما ما يلي فلا يجوز أن يصل إلى الزوار
+    const leaked = ['كلمة المرور', 'البريد أو كلمة المرور', 'invalid-credentials', 'demo-1234', 'AUTH_PORT', 'ReactiveFormsModule'].filter((s) => all.includes(s));
+    expect(leaked).toEqual([]);
+  });
 
   test('لا تحميل لصورة الشعار الكاملة بلا حاجة (الشعار المختار صغير)', async ({ page }) => {
     await page.goto('/');

@@ -1,0 +1,34 @@
+<div class="bar">
+  <div class="bar__inner">
+    <a class="brand" routerLink="/admin">
+      <img
+        src="assets/logo-200.png"
+        srcset="assets/logo-200.png 200w, assets/logo-300.png 300w"
+        sizes="73px"
+        width="73"
+        height="48"
+        [alt]="'logoAlt' | ta"
+      />
+      <span>{{ 'brand' | ta }}</span>
+    </a>
+
+    <nav class="bar__nav" [attr.aria-label]="'layout.nav' | ta">
+      <!-- قسم واحد حالياً، فهو نشط دائماً. عند إضافة أقسام أخرى يُستعمل routerLinkActive. -->
+      <a class="is-active" routerLink="/admin" aria-current="page">{{ 'layout.news' | ta }}</a>
+      <a routerLink="/">{{ 'layout.viewSite' | ta }}</a>
+    </nav>
+
+    <div class="bar__user">
+      @if (user(); as u) {
+        <span class="bar__email"><span class="visually-hidden">{{ 'layout.signedInAs' | ta }}</span> <bdi dir="ltr">{{ u.email }}</bdi></span>
+      }
+      <button class="admin-btn" type="button" (click)="signOut()">{{ 'layout.signOut' | ta }}</button>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section__inner">
+    <router-outlet />
+  </div>
+</div>

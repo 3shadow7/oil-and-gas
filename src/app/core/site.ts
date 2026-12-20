@@ -14,3 +14,12 @@ export function usePageDescription(text: () => string): void {
   effect(() => meta.updateTag({ name: 'description', content: text() }));
   inject(DestroyRef).onDestroy(() => meta.updateTag({ name: 'description', content: SITE_DESCRIPTION }));
 }
+
+/** يطلب من محركات البحث ألا تفهرس الصفحة ولا تتبع روابطها، ويزيل الوسم عند مغادرتها. */
+export function useNoIndex(): void {
+  const meta = inject(Meta);
+  const tag = meta.addTag({ name: 'robots', content: 'noindex, nofollow' }, true);
+  inject(DestroyRef).onDestroy(() => {
+    if (tag) meta.removeTagElement(tag);
+  });
+}

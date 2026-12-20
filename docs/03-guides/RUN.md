@@ -73,3 +73,6 @@ node scripts/pack-context.mjs [مجلدات أو ملفات إضافية]   # ي
 | المنفذ 4200 مشغول | `npm start -- --port 4300` |
 | Playwright لا يجد متصفحاً أو يقول `libnspr4.so` ناقصة | `npx playwright install --with-deps chromium` (بدون `--with-deps` لا تُثبَّت مكتبات النظام) |
 | تعارض بعد pull | لا تستخدم `--force`. حل التعارض يدوياً ثم `git rebase --continue` |
+
+## لوحة التحكم محلياً
+بعد `npm start` افتح `http://localhost:4200/admin`. دخول تجريبي للتطوير فقط: البريد `demo@example.com` وكلمة المرور `demo-1234`. لا وجود لهذا الدخول في البناء النهائي. إعداد Firebase الحقيقي في [ADMIN-SETUP.md](ADMIN-SETUP.md).

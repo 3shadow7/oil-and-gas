@@ -1,7 +1,7 @@
 import { Pipe, PipeTransform } from '@angular/core';
 import ar from '../../i18n/ar.json';
 
-interface Dict {
+export interface Dict {
   [key: string]: string | Dict;
 }
 

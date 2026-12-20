@@ -11,6 +11,7 @@ const PAGES = [
   '/departments/environmental',
   '/departments/it',
   '/components',
+  '/admin/login',
 ];
 
 for (const path of PAGES) {
@@ -93,7 +94,7 @@ test.describe('لوحة المفاتيح والتركيز', () => {
 
 test('إعادة التدفق: لا تمرير أفقي عند 320px في أي صفحة', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
-  for (const path of ['/', '/about', '/admission', '/contact', '/departments/chemical', '/departments/petroleum', '/departments/environmental', '/departments/it']) {
+  for (const path of ['/', '/about', '/admission', '/contact', '/departments/chemical', '/departments/petroleum', '/departments/environmental', '/departments/it', '/admin/login']) {
     await page.goto(path);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, path).toBeLessThanOrEqual(0);

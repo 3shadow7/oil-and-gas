@@ -34,3 +34,4 @@
 | 0027 | 0027-contact-page.patch | add contact page | 2026-12-10 |
 | 0028 | 0028-accessibility-checks.patch | accessibility checks | 2026-12-16 |
 | 0029 | 0029-performance-and-icons.patch | performance and icons | 2026-12-16 |
+| 0030 | 0030-admin-skeleton.patch | admin skeleton | 2026-12-20 |

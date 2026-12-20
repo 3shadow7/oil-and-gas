@@ -1,0 +1,3 @@
+# Cloudflare Pages: صفحات اللوحة تُرسم في المتصفح فتُخدَّم من الصفحة الهيكلية
+/admin /index.csr.html 200
+/admin/* /index.csr.html 200

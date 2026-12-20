@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { ADMIN_ROUTES } from './admin/admin.routes';
 import { DEPARTMENTS } from './core/content';
 
 export const routes: Routes = [
@@ -36,6 +37,10 @@ export const routes: Routes = [
     path: 'components',
     title: 'مراجعة المكونات',
     loadComponent: () => import('./pages/components/components').then((m) => m.Components),
+  },
+  {
+    path: 'admin',
+    children: ADMIN_ROUTES,
   },
   {
     path: '**',

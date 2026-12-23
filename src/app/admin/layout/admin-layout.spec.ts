@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { AUTH_PORT } from '../auth/auth';
+import { AUTH_PORT } from '../auth/auth.token';
 import { FakeAuth } from '../auth/auth.testing';
 import { AdminLayout } from './admin-layout';
 

@@ -5,15 +5,15 @@
 
 ## الحالة الحالية
 - **المرحلة:** 1 (الأساس التقني) + الصفحة الرئيسية من التصميم
-- **آخر patch:** `0030-admin-skeleton.patch`
+- **آخر patch:** `0031-firebase-auth.patch`
 - **الفرع:** `main` (اسحب أولاً: `git pull --rebase origin main`)
 - **ما تم:** الوثائق كلها، سكربت الاختبارات، سكربت الـ patch، مهارة التصميم، تحديد المستودع، ملف `CLAUDE.md` المؤشر، دليل المطوّر في `docs/README.md`، رسالة البداية، إعداد Codespaces، سكربتا `pack-context` و `apply-patches`.
 - **التصميم:** مرجع الواجهة في `docs/06-design/README.md` والمصدر المرئي `docs/06-design/home.dc.html` (**معتمد** بتاريخ 2026-12-08).
 - **كود Angular:** مشروع Angular 22 (standalone، OnPush، SCSS، SSR/prerender) في الجذر. مكونات: `site-header`، `site-footer`، `department-card`، `news-card`، وصفحات `home` و `not-found` و `components` و `admission` و `about` و `contact` و `department` (واحدة لكل قسم عبر `/departments/:id`). النصوص في `src/i18n/ar.json` والمحتوى في `src/content/ar/`. الألوان والخطوط في `src/styles/_tokens.scss`.
 
 ## الخطوة التالية (بالضبط)
-1. **لوحة التحكم (المرحلة 1: الأخبار):** هيكل `/admin` جاهز (دخول، حارس مسارات، تخطيط، noindex). المطلوب من مسؤول المشروع: خطوات `docs/03-guides/ADMIN-SETUP.md` (مشروع Firebase، ثم إرسال `firebaseConfig` وبريد المسؤولين). بعدها: ربط Firebase Authentication، ثم Firestore وقواعد الأمان (`firestore.rules`)، ثم نماذج إضافة وتعديل وحذف الأخبار، ثم قراءة الرئيسية وصفحة الأخبار منها، ثم أداة تصدير الأخبار.
-2. حسم الاستضافة: Cloudflare Pages (قرار 2026-12-20). الإعدادات في `docs/05-decisions/QUALITY-AUDIT.md`، و`public/_redirects` مجهز للوحة. بعد معرفة النطاق: `allowedHosts` في `angular.json`، و`sitemap.xml`، وسطر `Sitemap:` في `public/robots.txt`.
+1. **لوحة التحكم:** الدخول مربوط بـ Firebase (مشروع `zog-institute`). المطلوب من مسؤول المشروع حالياً: خطوات `docs/03-guides/ADMIN-SETUP.md` (تأكيد Email/Password والمسؤول في Users، وإنشاء Firestore ولصق القواعد ببريده). بعدها في الكود: طبقة الأخبار + نماذج الإضافة والتعديل والحذف والنشر والإخفاء، ثم قراءة الرئيسية وصفحة الأخبار منها، ثم أداة تصدير الأخبار.
+2. **النشر على Cloudflare Pages** (قرار 2026-12-20): إعداد البناء `npm run build` ومجلد الإخراج `dist/oil-and-gas/browser`، وNode 22. بعد معرفة النطاق: أضفه إلى Authorized domains في Firebase، و`allowedHosts` في `angular.json`، و`sitemap.xml` وسطر `Sitemap:` في `public/robots.txt`. اختبار الدخول الحقيقي يتم على النطاق المنشور.
 3. الإطلاق في 24 ديسمبر كما هو (الأخبار بالأقواس المؤقتة)، ولوحة التحكم بعده على مراحل (لا تؤخر الإطلاق).
 4. فحص على جوال حقيقي وبقارئ شاشة (مسؤول المشروع).
 5. ما ينقص ويلزم مصدراً: ساعات الدوام، مواعيد التسجيل، مبالغ الرسوم، صور المعهد الرسمية، حسابات التواصل الاجتماعي.
@@ -66,3 +66,4 @@
 | 2026-12-16 | 0028 | فحص الوصول: axe على كل الصفحات واختبارات لوحة المفاتيح، وإصلاح تباين حلقة التركيز وأسماء روابط الأقسام ودعم forced-colors |
 | 2026-12-16 | 0029 | الأداء والهوية: شعار بأحجام وتحميل كسول، أيقونة تبويب بالشعار الرسمي، ميزانية الحزمة، اختبارات الأداء، وتقرير `QUALITY-AUDIT.md` |
 | 2026-12-20 | 0030 | هيكل لوحة التحكم `/admin`: دخول بحدّ AuthPort، حارس مسارات، تخطيط بنمط المعهد، noindex وحجب في robots، مسارات كسولة بلا أثر على الزوار، ودليل إعداد Firebase |
+| 2026-12-21 | 0031 | ربط الدخول بـ Firebase Authentication (initializeAuth، بريد وكلمة مرور)، قواعد Firestore، واختبارات الدخول الحقيقي بطلبات Google معترَضة، وتحديث دليل الإعداد |

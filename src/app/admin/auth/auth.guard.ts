@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { AUTH_PORT } from './auth';
+import { AUTH_PORT } from './auth.token';
 
 // ملاحظة: الحقن (inject) يجب أن يسبق أي await، فبعد الانتظار يضيع سياق الحقن.
 

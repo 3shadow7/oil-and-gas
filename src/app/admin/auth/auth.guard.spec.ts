@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRouteSnapshot, Router, RouterStateSnapshot, UrlTree, provideRouter } from '@angular/router';
-import { AUTH_PORT } from './auth';
+import { AUTH_PORT } from './auth.token';
 import { authGuard, loggedOutGuard } from './auth.guard';
 import { FakeAuth } from './auth.testing';
 

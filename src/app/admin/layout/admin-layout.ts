@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { AdminTranslatePipe } from '../admin-i18n';
-import { AUTH_PORT } from '../auth/auth';
+import { AUTH_PORT } from '../auth/auth.token';
 
 @Component({
   selector: 'app-admin-layout',

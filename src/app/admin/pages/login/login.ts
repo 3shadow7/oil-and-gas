@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AdminTranslatePipe } from '../../admin-i18n';
-import { AUTH_PORT, AuthError, AuthErrorCode } from '../../auth/auth';
+import { AuthError, AuthErrorCode } from '../../auth/auth';
+import { AUTH_PORT } from '../../auth/auth.token';
 import { safeReturnUrl } from '../../auth/return-url';
 
 type Field = 'email' | 'password';

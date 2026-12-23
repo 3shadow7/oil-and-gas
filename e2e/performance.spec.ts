@@ -43,7 +43,7 @@ test.describe('ميزانية الأداء', () => {
     await page.goto('/', { waitUntil: 'networkidle' });
     const all = bodies.join('\n');
     // عنوانا صفحتين في إعداد المسارات مقبولان في الحزمة الرئيسية، أما ما يلي فلا يجوز أن يصل إلى الزوار
-    const leaked = ['كلمة المرور', 'البريد أو كلمة المرور', 'invalid-credentials', 'demo-1234', 'AUTH_PORT', 'ReactiveFormsModule'].filter((s) => all.includes(s));
+    const leaked = ['كلمة المرور', 'البريد أو كلمة المرور', 'invalid-credentials', 'demo-1234', 'AUTH_PORT', 'ReactiveFormsModule', 'zog-institute', 'AIzaSy', 'identitytoolkit', 'firebaseapp.com'].filter((s) => all.includes(s));
     expect(leaked).toEqual([]);
   });
 

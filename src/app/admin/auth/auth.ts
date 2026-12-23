@@ -1,4 +1,4 @@
-import { InjectionToken, Signal, signal } from '@angular/core';
+import { Signal, signal } from '@angular/core';
 
 export interface AuthUser {
   email: string;
@@ -56,10 +56,3 @@ export class DemoAuth implements AuthPort {
     this.current.set(null);
   }
 }
-
-declare const ngDevMode: boolean | undefined;
-
-export const AUTH_PORT = new InjectionToken<AuthPort>('AUTH_PORT', {
-  providedIn: 'root',
-  factory: () => (typeof ngDevMode !== 'undefined' && ngDevMode ? new DemoAuth() : new UnavailableAuth()),
-});

@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
-import { AUTH_PORT, AuthError, DemoAuth, UnavailableAuth } from './auth';
+import { AuthError, DemoAuth, UnavailableAuth } from './auth';
+import { AUTH_PORT } from './auth.token';
 
 describe('auth ports', () => {
   it('UnavailableAuth (production before Firebase) rejects every sign-in and has no user', async () => {
